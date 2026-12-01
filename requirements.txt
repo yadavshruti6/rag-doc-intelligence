@@ -1,0 +1,12 @@
+# RAG Document Intelligence — light on purpose (Render free tier, 512 MB).
+# No torch, no sentence-transformers, no FAISS/Chroma: retrieval is
+# scikit-learn TF-IDF + cosine similarity, in memory.
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pypdf==5.4.0
+scikit-learn==1.6.0
+numpy==2.2.1
+python-multipart==0.0.20
+# Dev / test only (not needed at runtime on Render):
+pytest==8.3.4
+httpx==0.28.1
