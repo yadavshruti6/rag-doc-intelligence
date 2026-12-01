@@ -8,8 +8,7 @@ of an existing open-source RAG project — see
 [Attribution](#attribution--original-source) and `ATTRIBUTION.md`.
 Shruti is the customiser, not the original author.
 
-> **Live demo:** _not deployed yet — see `DEPLOY-BRIEF.md` for the exact
-> Render steps. No live URL is claimed here._
+> **Live demo:** https://rag-doc-intelligence-of7e.onrender.com
 
 ## Features
 
