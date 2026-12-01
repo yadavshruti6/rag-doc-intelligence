@@ -1,0 +1,69 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 465 >>
+stream
+BT /F1 12 Tf 72 720 Td 14 TL
+(What is Retrieval-Augmented Generation?) Tj T*
+(Retrieval-Augmented Generation, known as RAG, combines a retriever with a language model.) Tj T*
+(The retriever finds relevant passages from a document collection, and the language model uses those passages as context to answer questions.) Tj T*
+(This grounding reduces hallucinations, because the answer must come from the retrieved text rather than only from the model's memory.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 392 >>
+stream
+BT /F1 12 Tf 72 720 Td 14 TL
+(How does chunking work in this system?) Tj T*
+(Chunking splits a long document into smaller overlapping pieces of about 800 characters.) Tj T*
+(Each chunk keeps the page number it came from, so every answer can cite its source page.) Tj T*
+(A 150-character overlap is carried across chunk boundaries so that a sentence split across two chunks is not lost.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 478 >>
+stream
+BT /F1 12 Tf 72 720 Td 14 TL
+(What are the limitations of TF-IDF retrieval?) Tj T*
+(TF-IDF retrieval ranks chunks by word overlap with the question, using term frequency and inverse document frequency.) Tj T*
+(Its main limitation is that it matches words, not meanings: a question about cars will not match a passage about automobiles.) Tj T*
+(It also ignores word order beyond two-word phrases, and it cannot answer questions whose answer is not written in the document.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000253 00000 n 
+0000000769 00000 n 
+0000000895 00000 n 
+0000001338 00000 n 
+0000001464 00000 n 
+0000001993 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+2063
+%%EOF
