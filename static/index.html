@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Document Intelligence — Ask your PDF</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<main class="container">
+  <header>
+    <h1>📄 RAG Document Intelligence</h1>
+    <p class="subtitle">Upload a PDF, ask questions, get answers quoted from the document — with page citations.</p>
+    <p id="mode-badge" class="badge">Checking mode…</p>
+  </header>
+
+  <section class="card" aria-label="Upload">
+    <h2>1. Upload a PDF</h2>
+    <p class="hint">PDF only, up to 10 MB, up to 100 pages. Text-based PDFs only — scanned image PDFs have no extractable text (no OCR in this version).</p>
+    <input type="file" id="file-input" accept=".pdf,application/pdf">
+    <button id="upload-btn">Upload &amp; index</button>
+    <button id="clear-btn" class="secondary">Clear document</button>
+    <p id="upload-status" class="status" role="status"></p>
+    <div id="doc-info" class="doc-info" hidden></div>
+  </section>
+
+  <section class="card" aria-label="Ask">
+    <h2>2. Ask a question</h2>
+    <label for="question-input">Question about the uploaded document</label>
+    <input type="text" id="question-input" placeholder="e.g. What is retrieval-augmented generation?" maxlength="1000">
+    <button id="ask-btn">Ask</button>
+    <div class="sample-questions">
+      <span>Try:</span>
+      <button class="chip" data-q="What is retrieval-augmented generation?">What is RAG?</button>
+      <button class="chip" data-q="How does chunking work in this system?">How does chunking work?</button>
+      <button class="chip" data-q="What are the limitations of TF-IDF retrieval?">Limitations of TF-IDF?</button>
+    </div>
+    <p id="ask-status" class="status" role="status"></p>
+    <div id="answer" class="answer" hidden>
+      <h3>Answer <span id="answer-mode" class="badge small"></span></h3>
+      <p id="answer-text"></p>
+      <h4>Sources</h4>
+      <ul id="citations"></ul>
+    </div>
+    <div id="no-answer" class="no-answer" hidden></div>
+  </section>
+
+  <section class="card how" aria-label="How it works">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Extract</strong> — text is pulled from the PDF page by page (pypdf).</li>
+      <li><strong>Chunk</strong> — text is split into ~800-character chunks with 150-character overlap, each keeping its page number.</li>
+      <li><strong>Retrieve</strong> — TF-IDF vectors + cosine similarity rank the chunks for your question (in-memory, no paid vector DB).</li>
+      <li><strong>Answer</strong> — by default the answer <em>quotes</em> the best sentences (extractive, so it cannot invent facts). If a free Gemini key is configured, Gemini paraphrases the same retrieved context instead.</li>
+    </ol>
+    <p class="hint">If no chunk matches well enough, the app says so instead of guessing. The index lives in memory — restarting the service clears it, so just re-upload.</p>
+  </section>
+
+  <footer><p>Built by Shruti Yadav · Customised from an MIT-licensed open-source RAG starter — see README for attribution.</p></footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
